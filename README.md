@@ -2,7 +2,11 @@
 
 > **Duolingo for STEM labs.** An AI-mentored, mission-based virtual science lab. Students *interact, predict, experiment, and get instant feedback* — entirely in the browser, with zero hardware.
 
-**Mission 1 — "Make the Bulb Glow Safely"** teaches **Ohm's Law** (`I = V / R`) and power dissipation end-to-end: a real, interactive circuit simulation with an AI mentor, prediction challenge, quiz, and a saved progress report.
+Three fully-interactive lab missions across **Physics, Chemistry, and Biology** — each a real simulation with an AI mentor, prediction challenge, quiz, and a saved progress report.
+
+- ⚡ **Physics — "Make the Bulb Glow Safely"** — Ohm's Law (`I = V / R`) and power dissipation; push it too far and the bulb burns out.
+- 🧪 **Chemistry — "Mix a Safe Reaction"** — control a reaction and watch it respond.
+- 🌱 **Biology — "Build a Mini Ecosystem"** — balance an ecosystem and observe the outcome.
 
 ---
 
@@ -11,7 +15,8 @@
 - **Real physics, not a text generator.** Brightness, current, power, heat, and the safety meter are all derived from actual equations (Ohm's Law + `P = V·I`). Push it too far and the bulb genuinely **burns out**.
 - **The simulation is the star; the AI is the mentor.** Volt (the mascot) narrates *what the student just did* using their live circuit values — it never blocks or gates.
 - **Works with no API key.** Gemini is progressive enhancement; a rich hand-authored fallback mentor keeps the demo bulletproof on any Wi-Fi.
-- **Smooth by design.** Zustand selectors prevent tree-wide re-renders on slider drags; electrons animate along the wire via SVG motion paths (off the React thread); only `transform`/`opacity`/`filter` animate in hot paths.
+- **Voice-enabled.** Volt can read explanations aloud via text-to-speech, with on-screen voice controls.
+- **Smooth by design.** Zustand selectors prevent tree-wide re-renders on slider drags; particles animate via SVG motion paths (off the React thread); only `transform`/`opacity`/`filter` animate in hot paths.
 - **Gamified.** XP, streaks, a mission map, prediction rewards, an animated score ring, and a downloadable report — all persisted in `localStorage`.
 
 ## 🧱 Tech stack
@@ -56,10 +61,11 @@ npm run test     # run the physics unit tests (Vitest)
 
 ```
 src/
-├─ lib/        physics.ts (+ tests), mentor.ts (Gemini + fallback), storage.ts, sound.ts
-├─ store/      labStore, progressStore (persisted), gameStore  (Zustand)
+├─ lib/        physics.ts (+ tests), mentor.ts (Gemini + fallback), storage.ts, sound.ts, tts.ts
+├─ store/      labStore, progressStore (persisted), gameStore, ttsStore  (Zustand)
+├─ missions/   physics/ · chemistry/ · biology/  (each: model + stage + graph)
 ├─ lab/        LabStage, Battery, Wire, Resistor, Bulb, Particles, Sparks, SafetyMeter, IVGraph
-├─ components/ ui/* (GlassCard, NeonButton, Slider, Mascot, Toast…), hud/TopHUD
+├─ components/ ui/* (GlassCard, NeonButton, Slider, Mascot, VoiceControls, Toast…), hud/TopHUD
 └─ screens/    Welcome, MissionBrief, LabBench, Prediction, MentorExplanation, Quiz, Report
 ```
 
@@ -87,4 +93,4 @@ Zero-config: import the repo, framework preset **Vite**. Add `VITE_GEMINI_API_KE
 
 ---
 
-Built for a hackathon. One mission, fully polished — Missions 2 (Chemistry) & 3 (Biology) are shown as locked cards that sell the roadmap.
+Built for a hackathon — three polished, fully-playable missions spanning Physics, Chemistry, and Biology.
